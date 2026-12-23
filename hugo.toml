@@ -8,39 +8,48 @@ defaultContentLanguageInSubdir = true
     weight = 1
 
     [[languages.fr.params.members]]
-    name = "Unai Hernandez Minaberry"
-    position = "Président"
-    image = "/resources/unai.jpg"
+    name = "Maria Irela Hernandez"
+    position = "Présidente"
 
     [[languages.fr.params.members]]
-    name = "Valentina Rosas"
+    name = "Saraluz Bornacelly"
     position = "Vice-présidente"
 
     [[languages.fr.params.members]]
-    name = "Maria Irela Hernandez"
+    name = "Georgina Solis"
     position = "Secrétaire"
 
     [[languages.fr.params.members]]
-    name = "Melanie Rodriguez Rojas"
+    name = "Valentina Rosas"
     position = "Trésorière"
+
+    [[languages.fr.params.members]]
+    name = "Unai Hernandez Minaberry"
+    position = "Secrétaire adjoint"
+    image = "/resources/unai.jpg"
+
 
   [languages.es]
     title = "ALMA — Asociación Latinoamericana de Albi"
     weight = 2
 
     [[languages.es.params.members]]
-    name = "Unai Hernández Minaberry"
-    position = "Presidente"
-    image = "/resources/unai.jpg"
+    name = "María Irela Hernández"
+    position = "Presidenta"
 
     [[languages.es.params.members]]
-    name = "Valentina Rosas"
+    name = "Saraluz Bornacelly"
     position = "Vicepresidenta"
 
     [[languages.es.params.members]]
-    name = "María Irela Hernández"
     position = "Secretaria"
+    name = "Georgina Solís"
 
     [[languages.es.params.members]]
-    name = "Melanie Rodríguez Rojas"
+    name = "Valentina Rosas"
     position = "Tesorera"
+
+    [[languages.es.params.members]]
+    position = "Secretario adjunto"
+    name = "Unai Hernández Minaberry"
+    image = "/resources/unai.jpg"
