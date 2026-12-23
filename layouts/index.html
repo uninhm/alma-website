@@ -43,11 +43,10 @@
               <h3>{{ i18n "permanence_title" }}</h3>
               <p class="small">{{ i18n "permanence_description" }}</p>
               <ul class="small">
-                <li>{{ i18n "permanence_item1" }}</li>
-                <li>{{ i18n "permanence_item2" }}</li>
-                <li>{{ i18n "permanence_item3" }}</li>
-                <li>{{ i18n "permanence_item4" }}</li>
+                <li>{{ i18n "permanence_item1" | safeHTML }}</li>
+                <li>{{ i18n "permanence_item2" | safeHTML }}</li>
               </ul>
+              <p class="small">{{ i18n "permanence_registration" | safeHTML }}</p>
               <p class="small">{{ i18n "permanence_date" | safeHTML }}</p>
               <p class="small">{{ i18n "permanence_time" | safeHTML }}</p>
               <p class="small">{{ i18n "permanence_location" | safeHTML }}</p>
