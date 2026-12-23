@@ -85,7 +85,7 @@
       <div class="card-grid">
         {{ range .Site.Params.members }}
         <div class="card">
-          <img src="{{ absURL .image }}" alt="Photo de {{ .name }}" style="height: 150px; border-radius: 8px; object-fit: cover;">
+          <img src="{{ absURL (default "/resources/member-placeholder.svg" .image) }}" alt="Photo de {{ .name }}" style="height: 150px; border-radius: 8px; object-fit: cover;">
 
           <h3 style="height: 40px">{{ .name }}</h3>
 
