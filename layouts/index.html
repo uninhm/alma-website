@@ -58,6 +58,9 @@
           </div>
         </article>
       </div>
+      {{ with site.GetPage "activites" }}
+        {{ partial "post-list.html" . }}
+      {{ end }}
     </section>
 
     <section id="adhesion">

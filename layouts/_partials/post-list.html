@@ -1,5 +1,5 @@
 <div class="card-grid card-grid-articles" style="margin-top: 2rem;">
-  {{ range .RegularPages }}
+  {{ range .RegularPages.ByDate.Reverse }}
     <div class="card">
       <h3>{{ .Title }}</h3>
 
