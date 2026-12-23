@@ -6,6 +6,10 @@
     {{ $dateHuman := .Date | time.Format ":date_long" }}
     <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
 
+    {{ if isset .Params "image" }}
+      <img src="{{ absURL .Params.image }}" alt="{{ .Title }}" style="display: block; max-width: 100%; max-height: 600px; margin: 1.5rem auto; border-radius: 8px;">
+    {{ end }}
+
     {{ .Content }}
   </div>
 {{ end }}
