@@ -1,13 +1,50 @@
+{{ $pinned := slice }}
+{{ $regular := slice }}
+{{ range .RegularPages.ByDate.Reverse }}
+  {{ if .Params.pinned }}
+    {{ $pinned = $pinned | append . }}
+  {{ else }}
+    {{ $regular = $regular | append . }}
+  {{ end }}
+{{ end }}
+
+{{ if gt (len $pinned) 0 }}
+<div class="card-grid" style="grid-template-columns: 1fr;">
+  {{ range $pinned }}
+  <article class="card card-with-image-grid">
+    <div class="card-content">
+      <div class="card-body">
+        <h3><a href="{{ .Permalink }}" style="color: inherit;">{{ .Title }}</a></h3>
+        {{ if not .Date.IsZero }}
+          {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+          {{ $dateHuman := .Date | time.Format ":date_long" }}
+          <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+        {{ end }}
+        <div class="small">{{ .Content }}</div>
+      </div>
+      {{ if isset .Params "image" }}
+      <div class="card-image">
+        <img src="{{ absURL .Params.image }}" alt="{{ .Title }}">
+      </div>
+      {{ end }}
+    </div>
+  </article>
+  {{ end }}
+</div>
+{{ end }}
+
 <div class="card-grid card-grid-articles" style="margin-top: 2rem;">
-  {{ range .RegularPages.ByDate.Reverse }}
+  {{ range $regular }}
     {{ if isset .Params "image" }}
     <div class="card card-event-with-image">
       <div class="card-body">
         <h3>{{ .Title }}</h3>
 
-        {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-        {{ $dateHuman := .Date | time.Format ":date_long" }}
-        <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+        {{ if not .Date.IsZero }}
+          {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+          {{ $dateHuman := .Date | time.Format ":date_long" }}
+          <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+        {{ end }}
 
         <div class="small"><p>{{ .Summary }}</p></div>
 
@@ -21,9 +58,11 @@
     <div class="card">
       <h3>{{ .Title }}</h3>
 
-      {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-      {{ $dateHuman := .Date | time.Format ":date_long" }}
-      <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+      {{ if not .Date.IsZero }}
+        {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+        {{ $dateHuman := .Date | time.Format ":date_long" }}
+        <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+      {{ end }}
 
       <div class="small"><p>{{ .Summary }}</p></div>
 
